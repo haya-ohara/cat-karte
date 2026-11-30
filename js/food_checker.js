@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     let allFoods = [];
     let selectedCategory = "all";
     let currentKeyword = "";
+    let isMobileLayout = window.matchMedia("(max-width: 768px)").matches;
 
     const categoryLabels = {
         danger: "危険",
@@ -32,6 +33,35 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function normalize(value) {
         return String(value || "").normalize("NFKC").toLocaleLowerCase().trim();
+    }
+
+    function createFoodCard(food) {
+        const details = document.createElement("details");
+        details.className = "food-card";
+
+        const summary = document.createElement("summary");
+        const name = document.createElement("span");
+        name.className = "food-card-name";
+        name.textContent = food.name;
+
+        const badge = document.createElement("span");
+        badge.className = `food-badge ${food.category}`;
+        badge.textContent = categoryLabels[food.category] || "情報不足";
+
+        summary.append(name, badge);
+
+        const content = document.createElement("div");
+        content.className = "food-card-content";
+
+        addParagraph(content, "判定理由", food.reason);
+        addParagraph(content, "与える際の条件", food.condition);
+        if (food.symptoms && food.symptoms.length) {
+            addParagraph(content, "考えられる症状", food.symptoms.join("・"));
+        }
+        addParagraph(content, "対処・注意", food.action, "food-action");
+
+        details.append(summary, content);
+        return details;
     }
 
     function renderFoods() {
@@ -59,33 +89,33 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
+        isMobileLayout = window.matchMedia("(max-width: 768px)").matches;
+
+        if (isMobileLayout) {
+            filtered.forEach(food => {
+                foodList.appendChild(createFoodCard(food));
+            });
+            return;
+        }
+
+        const leftCol = document.createElement("div");
+        leftCol.className = "food-col";
+
+        const rightCol = document.createElement("div");
+        rightCol.className = "food-col";
+
+        foodList.append(leftCol, rightCol);
+
         filtered.forEach(food => {
-            const details = document.createElement("details");
-            details.className = "food-card";
+            const card = createFoodCard(food);
+            const leftHeight = leftCol.getBoundingClientRect().height;
+            const rightHeight = rightCol.getBoundingClientRect().height;
 
-            const summary = document.createElement("summary");
-            const name = document.createElement("span");
-            name.className = "food-card-name";
-            name.textContent = food.name;
-
-            const badge = document.createElement("span");
-            badge.className = `food-badge ${food.category}`;
-            badge.textContent = categoryLabels[food.category] || "情報不足";
-
-            summary.append(name, badge);
-
-            const content = document.createElement("div");
-            content.className = "food-card-content";
-
-            addParagraph(content, "判定理由", food.reason);
-            addParagraph(content, "与える際の条件", food.condition);
-            if (food.symptoms && food.symptoms.length) {
-                addParagraph(content, "考えられる症状", food.symptoms.join("・"));
+            if (leftHeight <= rightHeight) {
+                leftCol.appendChild(card);
+            } else {
+                rightCol.appendChild(card);
             }
-            addParagraph(content, "対処・注意", food.action, "food-action");
-
-            details.append(summary, content);
-            foodList.appendChild(details);
         });
     }
 
@@ -135,5 +165,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             renderFoods();
             scrollToResults();
         });
+    });
+
+    // 768pxの境界を越えてリサイズしたときだけ再描画
+    window.addEventListener("resize", () => {
+        const nextIsMobile = window.matchMedia("(max-width: 768px)").matches;
+        if (nextIsMobile !== isMobileLayout && allFoods.length > 0) {
+            renderFoods();
+        }
     });
 });
