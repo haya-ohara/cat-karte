@@ -138,12 +138,19 @@ footer {
   .header-logo{
     height: 50%;
   }
+  header nav ul{
+    gap: 15px;
+  }
   header nav ul li a{
-    font-size: 0.8rem;
+    font-size: 0.7rem;
   }
   .nav-cat-img{
     height: 40px;
     left: -7.5px;
     margin-bottom: 2px;
+  }
+  .footer-links{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }

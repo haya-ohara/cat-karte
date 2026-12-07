@@ -7,7 +7,7 @@
 .terms-page {
     width: 100%;
     min-height: 100vh;
-    padding: 0 20px 90px;
+    padding: 0 0 90px;
     background-color: #FFF9ED;
     color: #8C6F56;
     font-family: 'Zen Maru Gothic', sans-serif;
@@ -16,7 +16,7 @@
 
 .terms-hero {
     width: 100%;
-    padding: 75px 20px 55px;
+    padding: 75px 0 55px;
     text-align: center;
     background-color: #FFF9ED;
 }
@@ -226,11 +226,7 @@
 
     .terms-hero {
         min-height: 300px;
-        padding: 55px 18px;
-    }
-
-    .terms-hero-bg {
-        font-size: 25vw;
+        padding: 55px;
     }
 
     .terms-layout {
@@ -303,230 +299,6 @@
     }
 }
 
-/* スマートフォン */
-@media screen and (max-width: 600px) {
-
-    .terms-page {
-        overflow: hidden;
-    }
-
-    /* メインビジュアル */
-    .terms-hero {
-        min-height: 270px;
-        padding: 48px 15px 55px;
-    }
-
-    .terms-hero-bg {
-        font-size: 30vw;
-    }
-
-    .terms-eyebrow {
-        font-size: 9px;
-        letter-spacing: .18em;
-        gap: 8px;
-        margin-bottom: 20px;
-    }
-
-    .terms-eyebrow span {
-        width: 22px;
-    }
-
-    .terms-hero h1 {
-        font-size: 38px;
-        letter-spacing: .12em;
-    }
-
-    .terms-hero-en {
-        font-size: 10px;
-        letter-spacing: .3em;
-    }
-
-    .terms-hero-paw {
-        font-size: 23px;
-        margin: 16px 0 8px;
-    }
-
-    .terms-hero-description {
-        font-size: 11px;
-        line-height: 2;
-    }
-
-    .terms-hero-bottom {
-        font-size: 8px;
-        letter-spacing: .2em;
-    }
-
-    /* 全体レイアウト */
-    .terms-layout {
-        padding: 30px 15px 50px;
-    }
-
-    /* 目次 */
-    .sidebar-inner {
-        padding: 20px 17px;
-        border-radius: 12px;
-    }
-
-    .sidebar-en {
-        font-size: 9px;
-    }
-
-    .sidebar-inner h2 {
-        font-size: 19px;
-        margin: 6px 0 10px;
-    }
-
-    .terms-sidebar a {
-        width: 100%;
-        display: flex;
-        font-size: 12px;
-        padding: 12px 2px;
-        gap: 12px;
-    }
-
-    /* 導入文 */
-    .terms-intro {
-        padding: 23px 19px;
-        border-radius: 12px;
-        margin-bottom: 30px;
-    }
-
-    .intro-label {
-        font-size: 9px;
-    }
-
-    .terms-intro h2 {
-        font-size: 21px;
-        margin: 10px 0;
-    }
-
-    .terms-intro p {
-        font-size: 12px;
-        line-height: 2;
-        position: relative;
-        z-index: 1;
-    }
-
-    .intro-paw {
-        right: 10px;
-        bottom: 5px;
-        font-size: 45px;
-    }
-
-    /* 各規約項目 */
-    .terms-section {
-        padding-bottom: 25px;
-        margin-bottom: 25px;
-        scroll-margin-top: 15px;
-    }
-
-    .section-heading {
-        gap: 12px;
-        margin-bottom: 16px;
-    }
-
-    .section-number {
-        width: 40px;
-        height: 40px;
-        font-size: 13px;
-    }
-
-    .section-en {
-        font-size: 8px;
-        margin-bottom: 4px;
-    }
-
-    .section-heading h2 {
-        font-size: 15px;
-        line-height: 1.6;
-    }
-
-    .section-body {
-        padding-left: 0;
-    }
-
-    .section-body > p {
-        font-size: 12px;
-        line-height: 2.1;
-        margin-bottom: 10px;
-    }
-
-    /* AI相談の注意書き */
-    .terms-highlight {
-        padding: 18px 14px;
-        border-radius: 12px;
-    }
-
-    .terms-notice {
-        gap: 10px;
-        padding: 14px 11px;
-        margin-top: 15px;
-    }
-
-    .notice-icon {
-        width: 23px;
-        height: 23px;
-        font-size: 12px;
-    }
-
-    .terms-notice strong {
-        font-size: 12px;
-    }
-
-    .terms-notice p {
-        font-size: 11px;
-        line-height: 1.9;
-    }
-
-    /* 禁止事項 */
-    .terms-list li {
-        font-size: 11px;
-        padding: 9px 5px 9px 25px;
-        line-height: 1.8;
-    }
-
-    /* お問い合わせボタン */
-    .terms-contact-link {
-        width: 100%;
-        box-sizing: border-box;
-        justify-content: space-between;
-        padding: 14px 18px;
-        font-size: 12px;
-        margin-top: 12px;
-    }
-
-    /* 更新日 */
-    .terms-update {
-        padding: 18px 0;
-    }
-
-    /* ページ下部 */
-    .terms-bottom {
-        padding: 45px 18px 55px;
-    }
-
-    .bottom-paw {
-        font-size: 29px;
-        margin-bottom: 13px;
-    }
-
-    .terms-bottom h2 {
-        font-size: 16px;
-        line-height: 1.8;
-    }
-
-    .terms-bottom p {
-        font-size: 11px;
-        line-height: 1.8;
-    }
-
-    .terms-bottom a {
-        padding: 13px 28px;
-        font-size: 12px;
-    }
-}
-
-
 /* =========================================
    スマホ表示 完全修正版
 ========================================= */
@@ -540,18 +312,6 @@
         box-sizing: border-box;
     }
 
-    html,
-    body {
-        width: 100%;
-        max-width: 100%;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow-x: hidden;
-    }
-
-    body {
-        position: relative;
-    }
 
     /* =====================================
        規約ページ全体
@@ -577,8 +337,8 @@
         width: 100%;
         max-width: 100%;
         min-width: 0;
-        margin: 0 !important;
-        padding: 45px 15px 40px !important;
+        margin: 0;
+        padding: 45px;
     }
 
     .terms-hero h1 {
