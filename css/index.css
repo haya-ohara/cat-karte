@@ -48,7 +48,8 @@
     color: #8C6F56;
     font-weight: 700;
     letter-spacing: 0.15em;
-    text-shadow: 3px 3px 3px #00000077;
+        
+    text-shadow: 3px 3px 10px #fff;
     border-bottom: 2px solid #000;
 }
 
@@ -295,13 +296,7 @@
         position: static;
         left: auto;
 
-        /* display: inline-block;
-        max-width: 100%; */
-
         font-size: 12px;
-        /* line-height: 1.8;
-        margin-bottom: 15px;
-        padding-bottom: 5px; */
         
         text-shadow: 3px 3px 10px #000;
     }
@@ -309,8 +304,6 @@
     .hero-title {
 
         font-size: clamp(35px, 10vw, 48px);
-        
-        text-shadow: 3px 3px 10px #000;
     }
 
 
