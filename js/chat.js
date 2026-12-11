@@ -171,12 +171,47 @@ function addMessage(text, type) {
 
     message.textContent = String(text ?? "");
 
-    chatBox.appendChild(message);
+    if (type === "ai") {
+        const aiMessage = createAiMessageRow();
+
+        aiMessage.appendChild(message);
+
+        chatBox.appendChild(aiMessage);
+    } else {
+        chatBox.appendChild(message);
+    }
 
     // メッセージ追加後に一番下までスクロール
     scrollChatToBottom();
 
     return message;
+}
+
+
+// ========================================
+// AI発言用のアイコン付き行
+// ========================================
+
+function createAiMessageRow() {
+
+    const aiMessage = document.createElement("div");
+    const avatar = document.createElement("div");
+    const image = document.createElement("img");
+    const label = document.createElement("span");
+
+    aiMessage.className = "ai-message";
+    avatar.className = "ai-message__avatar";
+
+    image.src = "img/chat/ai-cat-icon.png";
+    image.alt = "ネコAI";
+
+    label.className = "ai-message__label";
+    label.textContent = "ネコAI";
+
+    avatar.append(image, label);
+    aiMessage.appendChild(avatar);
+
+    return aiMessage;
 }
 
 
@@ -189,8 +224,6 @@ function showLoading() {
     if (document.getElementById("ai-loading")) return;
 
     const loading = document.createElement("div");
-
-    loading.id = "ai-loading";
 
     loading.className = "message message--ai loading-box";
 
@@ -205,7 +238,12 @@ function showLoading() {
         <span></span>
     `;
 
-    chatBox.appendChild(loading);
+    const aiMessage = createAiMessageRow();
+
+    aiMessage.id = "ai-loading";
+    aiMessage.appendChild(loading);
+
+    chatBox.appendChild(aiMessage);
 
     scrollChatToBottom();
 }

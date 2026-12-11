@@ -37,30 +37,6 @@
     letter-spacing: 0.12em;
 }
 
-.terms-title-line {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin: 18px auto;
-}
-
-.terms-title-line span:not(.paw) {
-    width: 55px;
-    height: 1px;
-    background-color: #C5A384;
-}
-
-.terms-title-line .paw {
-    font-size: 1.2rem;
-}
-
-.terms-hero > p {
-    color: #9D826A;
-    font-size: 0.9rem;
-    line-height: 2;
-}
-
 /* ==========================
    規約本文エリア
 ========================== */
@@ -265,10 +241,6 @@
     .terms-intro {
         padding: 25px;
         margin-bottom: 35px;
-    }
-
-    .intro-paw {
-        font-size: 48px;
     }
 
     /* 各項目 */
