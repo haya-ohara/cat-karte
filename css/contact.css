@@ -9,8 +9,6 @@
 
 body{
     color: #8C6F56;
-    /* padding: 60px 20px; */
-    /* display: flex; */
     justify-content: center;
     align-items: center;
     min-height: 100vh;
@@ -88,8 +86,6 @@ textarea:focus {
     border-color: #8C6F56;
 }
 
-/* 必須バッジ */
-
 
 /* 送信ボタン（カプセル型・中央寄せ） */
 .btn-container {
@@ -113,93 +109,7 @@ textarea:focus {
     background-color: #705541;
 }
 
-
-/* ==========================
-   ACCESS セクションのスタイル
-   ========================== */
-/* ACCESS セクション */
-.access-section {
-    margin-top: 100px; /* ★ここを大きめ（例: 120px や 150px など）に調整します */
-    border-top: 2px dashed #E5D5C3;
-    padding-top: 80px;  /* 上側のパディングも少し広げるとバランスが良くなります */
-}
-
-.access-title-area {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.access-en-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    color: #8C6F56;
-    margin-bottom: 4px;
-}
-
-.access-jp-title {
-    font-size: 1.1rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    color: #8C6F56;
-}
-
-.access-content {
-    display: flex;
-    gap: 30px;
-    align-items: center;
-    margin-bottom: 40px;
-}
-
-.access-map {
-    flex: 1;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-.access-info {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.shop-name {
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-}
-
-.postal-code,
-.address {
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
-.phone-section {
-    text-align: left;
-    margin-top: 20px;
-}
-
-.phone-title {
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-.phone-number {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-}
-
 /* スマホ表示のとき縦並びにする設定 */
-
-/* ==========================================
-   お問い合わせページ スマホ対応
-   PC版のデザインは変更しない
-========================================== */
 
 @media screen and (max-width: 768px) {
 
@@ -297,107 +207,6 @@ textarea:focus {
         max-width: 280px;
         padding: 14px 20px;
         font-size: 1rem;
-    }
-
-
-    /* ==================================
-       6. ACCESS セクション
-    ================================== */
-
-    .access-section {
-        margin-top: 90px;
-        padding-top: 45px;
-    }
-
-    .access-title-area {
-        margin-bottom: 28px;
-    }
-
-    .access-en-title {
-        font-size: 2rem;
-        letter-spacing: 0.12em;
-    }
-
-    .access-jp-title {
-        font-size: 1rem;
-    }
-
-    .access-content {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 20px;
-        width: 100%;
-        margin-bottom: 30px;
-    }
-
-    .access-map {
-        width: 100%;
-        flex: none;
-        border-radius: 12px;
-    }
-
-    .access-map iframe {
-        display: block;
-        width: 100%;
-        height: 230px;
-    }
-
-    .access-info {
-        width: 100%;
-        gap: 8px;
-    }
-
-    .shop-name {
-        font-size: 1.2rem;
-    }
-
-    .postal-code,
-    .address {
-        font-size: 0.9rem;
-        line-height: 1.7;
-    }
-
-    .phone-section {
-        margin-top: 15px;
-    }
-
-    .phone-title {
-        font-size: 1.1rem;
-    }
-
-    .phone-number {
-        font-size: 1.2rem;
-        overflow-wrap: anywhere;
-    }
-
-}
-
-
-/* ==========================================
-   小さいスマートフォン（380px以下）
-========================================== */
-
-@media screen and (max-width: 380px) {
-
-    .main-title {
-        font-size: 1.4rem;
-    }
-
-    .sub-title {
-        font-size: 0.9rem;
-    }
-
-    .submit-btn {
-        width: 85%;
-    }
-
-    .access-section {
-        margin-top: 70px;
-    }
-
-    .phone-number {
-        font-size: 1.05rem;
     }
 
 }
